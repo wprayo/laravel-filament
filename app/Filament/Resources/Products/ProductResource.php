@@ -28,24 +28,7 @@ class ProductResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema
-        ->components([
-            TextInput::make('name')
-                ->required()
-                ->label('Product Name')
-                ->maxLength(255),
-            Select::make('category_id')
-                ->relationship('category', 'name')
-                ->label('Category')
-                ->searchable()   // bisa cari
-                ->required(),
-            TextInput::make('price')
-                ->numeric()
-                ->required()
-                ->prefix('Rp'),
-            Textarea::make('description')
-                ->columnSpan('full'),
-        ]);
+        return ProductForm::configure($schema);
     }
 
     public static function table(Table $table): Table

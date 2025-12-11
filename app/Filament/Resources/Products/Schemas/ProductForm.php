@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Products\Schemas;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
+use Filament\Forms\Components\Select;
 
 class ProductForm
 {
@@ -12,9 +13,15 @@ class ProductForm
     {
         return $schema
             ->components([
-                TextInput::make('category_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('category_id')
+                        ->label('categories')
+                        ->relationship(
+                            name: 'category', 
+                            titleAttribute: 'name')
+                        ->searchable()
+                        ->preload()
+                        ->required(),
+                    
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('slug')
@@ -22,7 +29,7 @@ class ProductForm
                 TextInput::make('price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('Rp'),
                 TextInput::make('stock')
                     ->required()
                     ->numeric()

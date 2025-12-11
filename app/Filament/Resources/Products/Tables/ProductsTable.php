@@ -14,18 +14,16 @@ class ProductsTable
     {
         return $table
             ->columns([
-                TextColumn::make('category_id')
-                    ->numeric()
-                    ->sortable(),
+                
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
                 TextColumn::make('price')
-                    ->money()
+                    ->money('IDR', locale: 'id')
                     ->sortable(),
                 TextColumn::make('stock')
                     ->numeric()
+                    ->sortable(),
+                TextColumn::make('category.name')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
